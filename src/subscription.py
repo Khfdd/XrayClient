@@ -105,7 +105,11 @@ class Subscription:
                     raise e
             if isinstance(response, NotModified):
                 return
-            self.config = response.json()
+            try:
+                self.config = response.json()
+            except requests.exceptions.JSONDecodeError:
+                print("Failed decode.")
+                self.config = []
             self.response_headers = dict(response.headers)
             self.url_etag = response.headers.get("Etag")
             new_user_agent = response.headers.get("change-user-agent")

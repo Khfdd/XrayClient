@@ -55,7 +55,8 @@ class Subscription:
                 }
         response = requests.get(
             url,
-            headers=headers
+            headers=headers,
+            timeout=15
         )
         response.raise_for_status()
 

@@ -25,10 +25,14 @@ INBOUNDS = [
         "protocol": "tun",
         "settings": {
             "name": "tun0",
-            "mtu": 1400,
+            "mtu": 1392,
             "gateway": [
                     "10.0.0.1/16",
                     "fc00::1/64"
+            ],
+            "dns": [
+                "1.1.1.1.",
+                "1.0.0.1"
             ],
             "userLevel": 0
         },
